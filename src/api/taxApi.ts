@@ -109,6 +109,8 @@ export const uploadAuditPdf = async (file: File) => {
 
     console.log("Audit PDF upload response:", responseData);
 
+    localStorage.setItem("uploadedPdfUrl", responseData.pdf_url); // add this
+
 
     return responseData;
 };
