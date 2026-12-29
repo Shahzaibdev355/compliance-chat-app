@@ -40,6 +40,8 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
 
   const pdfUrl = localStorage.getItem("uploadedPdfUrl") || "";
 
+  console.log("PdfViewer rendered, url:", pdfUrl); // add here
+
   const [numPages, setNumPages] = useState<number | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1.0);
