@@ -12,6 +12,9 @@ import { AnalysisData } from '@/data/mockAnalysisData';
 import { useToast } from '@/hooks/use-toast';
 import { askAuditQuestion } from "@/api/taxApi";
 
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
 interface ResultsPanelProps {
   data: AnalysisData;
   selectedFlagId: string | null;
@@ -368,7 +371,17 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({
                         ? 'bg-primary text-primary-foreground'
                         : 'bg-muted text-foreground'
                         }`}>
-                        <p className="whitespace-pre-wrap break-words">{message.content}</p>
+                        {/* <p className="whitespace-pre-wrap break-words">{message.content}</p> */}
+
+                        <div className="prose prose-sm dark:prose-invert max-w-none break-words
+                            prose-table:w-full prose-th:bg-muted prose-th:p-2
+                            prose-td:p-2 prose-table:border-collapse
+                            prose-th:border prose-td:border prose-th:border-border prose-td:border-border">
+                          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                            {message.content}
+                          </ReactMarkdown>
+                        </div>
+
                         {message.type === 'assistant' && (
                           <div className="flex gap-2 mt-2">
                             <Button
