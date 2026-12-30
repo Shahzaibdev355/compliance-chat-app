@@ -132,8 +132,8 @@ const FlagsList: React.FC<FlagsListProps> = ({
 };
 
   return (
-    <div className="h-full flex flex-col" style={{border: ''}}>
-      <ScrollArea className="flex-1 p-4">
+    <div className="h-full min-h-0 flex flex-col" style={{border: ''}}>
+      <ScrollArea className="flex-1 min-h-0 p-4">
         <div className="space-y-3">
           {filteredFlags.map((flag) => {
             const isExpanded = expandedFlags.has(flag.id);

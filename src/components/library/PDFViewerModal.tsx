@@ -32,8 +32,8 @@ const PDFViewerModal: React.FC<PDFViewerModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl w-[95vw] h-[90vh] p-0 overflow-hidden">
-        <DialogHeader className="p-4 border-b flex flex-row items-center justify-between">
+      <DialogContent className="max-w-4xl w-[95vw] h-[90dvh] p-0 overflow-hidden flex flex-col">
+        <DialogHeader className="p-4 border-b flex flex-row items-center justify-between shrink-0">
           <DialogTitle className="text-lg font-semibold truncate pr-8">
             {pdfName}
           </DialogTitle>
@@ -46,7 +46,7 @@ const PDFViewerModal: React.FC<PDFViewerModalProps> = ({
             <X className="h-4 w-4" />
           </Button> */}
         </DialogHeader>
-        <div className="flex-1 h-full overflow-auto p-4">
+        <div className="flex-1 min-h-0 overflow-auto p-4">
           {/* <iframe
             src={pdfUrl}
             title={pdfName}

@@ -185,7 +185,7 @@ const SearchChatDialog: React.FC<SearchChatDialogProps> = ({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4 flex-1 overflow-hidden flex flex-col">
+        <div className="space-y-4 flex-1 min-h-0 overflow-hidden flex flex-col">
           {/* Search Input */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -198,7 +198,7 @@ const SearchChatDialog: React.FC<SearchChatDialogProps> = ({
           </div>
 
           {/* Chat Groups */}
-          <div className="flex-1 overflow-y-auto space-y-2">
+          <div className="flex-1 min-h-0 overflow-y-auto space-y-2">
             {filteredChats.length === 0 ? (
               <div className="text-center py-8 text-muted-foreground">
                 <MessageSquare className="h-12 w-12 mx-auto mb-3 opacity-50" />

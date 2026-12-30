@@ -103,9 +103,9 @@ const AnalysisResultPage: React.FC<AnalysisResultPageProps> = ({ onBack }) => {
 
 
   return (
-    <div className="h-screen flex flex-col bg-background">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
       {/* Header */}
-      <header className="border-b border-border/20 p-4 flex items-center gap-3">
+      <header className="border-b border-border/20 p-4 flex items-center gap-3 shrink-0">
         <Button
           variant="ghost"
           size="sm"
@@ -120,7 +120,7 @@ const AnalysisResultPage: React.FC<AnalysisResultPageProps> = ({ onBack }) => {
       </header>
 
       {/* Main Content */}
-      <div className="flex-1 overflow-hidden relative">
+      <div className="flex-1 min-h-0 overflow-hidden relative">
 
         {/* Loading Blur Overlay */}
         {showLoading && (

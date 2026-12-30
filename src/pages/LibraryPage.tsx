@@ -182,7 +182,7 @@ const LibraryPage: React.FC<LibraryPageProps> = ({ onBack }) => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
       {/* Hidden file input */}
       <input
         type="file"
@@ -193,7 +193,7 @@ const LibraryPage: React.FC<LibraryPageProps> = ({ onBack }) => {
       />
 
       {/* Header */}
-      <div className="border-b bg-card">
+      <div className="border-b bg-card shrink-0">
         <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 md:gap-4">
@@ -217,7 +217,8 @@ const LibraryPage: React.FC<LibraryPageProps> = ({ onBack }) => {
       </div>
 
       {/* Content */}
-      <div className="max-w-7xl mx-auto px-4 py-4 md:py-6">
+      <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="max-w-7xl mx-auto px-4 py-4 md:py-6">
         {/* Search and View Controls */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4 md:mb-6">
           <div className="relative flex-1">
@@ -332,6 +333,7 @@ const LibraryPage: React.FC<LibraryPageProps> = ({ onBack }) => {
               )}
             </>
           )}
+        </div>
         </div>
       </div>
 

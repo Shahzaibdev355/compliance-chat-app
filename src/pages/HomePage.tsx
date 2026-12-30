@@ -335,7 +335,7 @@ const HomePage: React.FC<HomePageProps> = ({ onAccessAgent, onAccessLibrary, onL
   // Welcome Screen (First Load)
   if (currentMode === 'gpt' && messages.length === 0) {
     return (
-      <div className="flex h-screen">
+      <div className="flex h-[100dvh] w-full overflow-hidden">
         <Sidebar
           onNewChat={handleNewChat}
           onAccessGPT={handleAccessGPT}
@@ -347,9 +347,9 @@ const HomePage: React.FC<HomePageProps> = ({ onAccessAgent, onAccessLibrary, onL
           onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
           onLoadChat={handleLoadChat}
         />
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
           {/* Upgrade Banner */}
-          <div className="border-b border-border p-4">
+          <div className="border-b border-border p-4 shrink-0">
             <Button
               variant="outline"
               className="w-full max-w-md mx-auto flex items-center justify-center gap-2 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20 hover:from-primary/20 hover:to-accent/20 transition-all duration-300"
@@ -361,8 +361,8 @@ const HomePage: React.FC<HomePageProps> = ({ onAccessAgent, onAccessLibrary, onL
           </div>
 
           {/* Main Content */}
-          <div className="flex-1 flex items-center justify-center p-4">
-            <div className="text-center space-y-6 md:space-y-8 max-w-2xl w-full px-4 md:px-6">
+          <div className="flex-1 min-h-0 overflow-y-auto flex p-4">
+            <div className="text-center space-y-6 md:space-y-8 max-w-2xl w-full px-4 md:px-6 m-auto">
               <div className="space-y-3 md:space-y-4">
                 <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">What are you working on today?</h1>
                 <p className="text-muted-foreground text-base md:text-lg">
@@ -434,7 +434,7 @@ const HomePage: React.FC<HomePageProps> = ({ onAccessAgent, onAccessLibrary, onL
 
   // Chat Mode
   return (
-    <div className="flex h-screen">
+    <div className="flex h-[100dvh] w-full overflow-hidden">
       <Sidebar
         onNewChat={handleNewChat}
         onAccessGPT={handleAccessGPT}
@@ -446,9 +446,9 @@ const HomePage: React.FC<HomePageProps> = ({ onAccessAgent, onAccessLibrary, onL
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
         onLoadChat={handleLoadChat}
       />
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         {/* Upgrade Banner */}
-        <div className="border-b border-border p-4">
+        <div className="border-b border-border p-4 shrink-0">
           <Button
             variant="outline"
             className="w-full max-w-md mx-auto flex items-center justify-center gap-2 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20 hover:from-primary/20 hover:to-accent/20 transition-all duration-300"
@@ -460,7 +460,7 @@ const HomePage: React.FC<HomePageProps> = ({ onAccessAgent, onAccessLibrary, onL
         </div>
 
         {/* Chat Header with Model Dropdown and Back Button */}
-        <div className="border-b border-border p-3 md:p-4 flex items-center justify-between flex-wrap gap-2">
+        <div className="border-b border-border p-3 md:p-4 flex items-center justify-between flex-wrap gap-2 shrink-0">
           <div className="flex items-center gap-2 md:gap-4">
             <Button
               variant="ghost"

@@ -229,7 +229,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({
   return (
     <div className="h-full flex flex-col bg-background">
       {/* Header */}
-      <div className="border-b border-border/20 p-3 md:p-4 space-y-2 md:space-y-3">
+      <div className="border-b border-border/20 p-3 md:p-4 space-y-2 md:space-y-3 shrink-0">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-base md:text-lg font-semibold text-foreground">{data.documentTitle}</h2>
@@ -260,9 +260,9 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({
       </div>
 
       {/* Tabs */}
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 min-h-0 overflow-hidden">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full flex flex-col">
-          <TabsList className="m-3 md:m-4 mb-0 overflow-x-auto flex-wrap h-auto">
+          <TabsList className="m-3 md:m-4 mb-0 overflow-x-auto flex-wrap h-auto shrink-0">
             <TabsTrigger value="flags" className="flex items-center gap-1 md:gap-2 text-xs md:text-sm">
               <Flag className="h-3 w-3" />
               <span className="hidden sm:inline">Flags</span>
@@ -285,7 +285,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({
             </TabsTrigger>
           </TabsList>
 
-          <div className="flex-1 overflow-hidden">
+          <div className="flex-1 min-h-0 overflow-hidden">
             <TabsContent value="flags" className="h-full m-0">
               <FlagsList
                 flags={data.flags}
@@ -448,7 +448,7 @@ const ResultsPanel: React.FC<ResultsPanelProps> = ({
 
       {/* Bottom Action Bar - Only show for Flags tab */}
       {activeTab === 'flags' && (
-        <div className="border-t border-border/20 p-3 md:p-4 bg-background/50 backdrop-blur-sm">
+        <div className="border-t border-border/20 p-3 md:p-4 bg-background/50 backdrop-blur-sm shrink-0">
           <div className="flex items-center gap-2 flex-wrap">
             <Button
               variant="outline"

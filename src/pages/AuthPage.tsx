@@ -147,8 +147,8 @@ const AuthPage: React.FC<AuthPageProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-8">
-      <Card className="w-full max-w-md shadow-lg">
+    <div className="h-[100dvh] w-full overflow-y-auto flex bg-background px-4 py-8">
+      <Card className="w-full max-w-md shadow-lg m-auto">
         <CardHeader className="text-center space-y-4 pb-8">
           <div className="flex justify-center mb-2">
             <img

@@ -86,9 +86,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full" >
+    <div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden" >
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-4" >
+      <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-4" >
         {messages.length === 0 ? (
           <div className="flex items-center justify-center h-full">
             <div className="text-center space-y-4">
@@ -138,38 +138,38 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 )} */}
 
 
-{message.type === "ai" ? (
-  message.isTyping ? (
-    <div className="flex items-center gap-2">
-      <Loader2 className="h-4 w-4 animate-spin" />
-      <span className="text-sm text-muted-foreground">
-        AI is generating response...
-      </span>
-    </div>
-  ) : message.isComplete ? (
-    <div className="prose prose-sm dark:prose-invert max-w-none">
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>
-        {message.content}
-      </ReactMarkdown>
-    </div>
-  ) : (
-    <Typewriter
-      key={message.id}
-      options={{ cursor: "|" }}
-      onInit={(typewriter) => {
-        typewriter
-          .changeDelay(10)
-          .typeString(message.content)
-          .callFunction(() => {
-            onTypingComplete(message.id);
-          })
-          .start();
-      }}
-    />
-  )
-) : (
-  <p className="whitespace-pre-wrap">{message.content}</p>
-)}
+                {message.type === "ai" ? (
+                  message.isTyping ? (
+                    <div className="flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span className="text-sm text-muted-foreground">
+                        AI is generating response...
+                      </span>
+                    </div>
+                  ) : message.isComplete ? (
+                    <div className="prose prose-sm dark:prose-invert max-w-none">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {message.content}
+                      </ReactMarkdown>
+                    </div>
+                  ) : (
+                    <Typewriter
+                      key={message.id}
+                      options={{ cursor: "|" }}
+                      onInit={(typewriter) => {
+                        typewriter
+                          .changeDelay(10)
+                          .typeString(message.content)
+                          .callFunction(() => {
+                            onTypingComplete(message.id);
+                          })
+                          .start();
+                      }}
+                    />
+                  )
+                ) : (
+                  <p className="whitespace-pre-wrap">{message.content}</p>
+                )}
 
                 {message.type === 'ai' && message.isComplete && (
                   <>
@@ -214,7 +214,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({
       </div>
 
       {/* Input Area */}
-      <div className="border-t border-border p-4 space-y-3">
+      <div className="border-t border-border p-4 space-y-3 shrink-0">
         {/* Document Mode Toggle */}
         {documentMode && (
           <Card className="p-3 bg-muted fade-in">

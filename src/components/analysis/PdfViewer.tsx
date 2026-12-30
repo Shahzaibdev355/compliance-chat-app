@@ -239,7 +239,7 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
   return (
     <div className="h-full flex flex-col bg-muted/20">
       {/* Toolbar */}
-      <div className="border-b border-border/20 p-3 flex items-center gap-2 bg-background/50">
+      <div className="border-b border-border/20 p-3 flex items-center gap-2 bg-background/50 shrink-0">
         <Button
           variant="outline"
           size="sm"
@@ -356,8 +356,8 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
       </div>
 
       {/* PDF Content */}
-      <div className="flex-1 relative">
-        <ScrollArea className="flex-1 h-[calc(100vh-150px)]">
+      <div className="flex-1 min-h-0 relative">
+        <ScrollArea className="flex-1 h-full">
           <div
             className="p- flex justify-center overflow-auto"
             ref={containerRef}

@@ -46,7 +46,7 @@ const ThemeSettingsPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background p-6">
+    <div className="h-[100dvh] w-full overflow-y-auto bg-background p-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
