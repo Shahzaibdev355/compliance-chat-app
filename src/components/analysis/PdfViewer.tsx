@@ -35,8 +35,15 @@ import "react-pdf/dist/Page/TextLayer.css";
 //   `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 
-pdfjs.GlobalWorkerOptions.workerSrc =
-  `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+// pdfjs.GlobalWorkerOptions.workerSrc =
+//   `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
+).toString();
+
 
 interface PdfViewerProps {
   data: AnalysisData;
@@ -52,7 +59,9 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
 
   const pdfUrl = localStorage.getItem("uploadedPdfUrl") || "";
 
-  console.log("PdfViewer rendered, url:", pdfUrl); // add here
+  console.log("PdfViewer rendered, url:", pdfUrl);
+
+  console.log("PDF URL type:", typeof pdfUrl);
 
   const [numPages, setNumPages] = useState<number | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
@@ -380,13 +389,7 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
                 </div>}
               >
 
-                {/* <Page
-                  pageNumber={pageNumber}
-                  scale={scale}
-                  // onLoadSuccess={onPageLoadSuccess}
-                  className="shadow-lg border border-border/20"
-                /> */}
-
+            
                 <Page
                   pageNumber={pageNumber}
                   scale={scale}
@@ -503,14 +506,7 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
                   error={<div className="flex items-center justify-center h-64"><div className="text-destructive">Failed to load PDF</div></div>}
                 >
                   {Array.from({ length: numPages || 0 }).map((_, index) => (
-                    // <Page
-                    //   key={`page_${index + 1}`}
-                    //   pageNumber={index + 1}
-                    //   scale={scale}
-                    //   renderTextLayer
-                    //   renderAnnotationLayer
-                    //   className="shadow-lg border border-border/20 mb-4"
-                    // />
+                  
 
                     <Page
                       key={`page_${index + 1}`}
